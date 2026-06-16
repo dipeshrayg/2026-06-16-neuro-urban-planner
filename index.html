@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuro Urban Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Neuro Urban Planner</h1>
+    <p>Use this tool to explore AI-driven urban planning strategies.</p>
+
+    <div>
+        <label for="population-density">Population Density: <span id="density-val">50</span></label>
+        <input type="range" id="population-density" min="1" max="100" value="50">
+    </div>
+
+    <div>
+        <label for="strategy-select">Select Urban Planning Strategy:</label>
+        <select id="strategy-select">
+            <option value="strategy1">Strategy 1</option>
+            <option value="strategy2">Strategy 2</option>
+            <option value="strategy3">Strategy 3</option>
+        </select>
+    </div>
+
+    <button id="run-simulation">Run Simulation</button>
+    <div id="simulation-output" style="margin-top: 20px;"></div>
+
+    <canvas id="simulation-canvas" width="800" height="600"></canvas>
+
+    <script src="utils.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('simulation-canvas');
+            const ctx = canvas.getContext('2d');
+
+            // Initialize the simulation
+            initSimulation(ctx);
+
+            // Handle population density slider input
+            const densityInput = document.getElementById('population-density');
+            densityInput.addEventListener('input', (e) => {
+                const density = e.target.value;
+                document.getElementById('density-val').textContent = density;
+                updatePopulationDensity(density);
+            });
+
+            // Handle urban planning strategy selection
+            const strategySelect = document.getElementById('strategy-select');
+            strategySelect.addEventListener('change', (e) => {
+                const strategy = e.target.value;
+                updateUrbanPlanningStrategy(strategy);
+            });
+
+            // Handle run simulation button click
+            const runButton = document.getElementById('run-simulation');
+            runButton.addEventListener('click', () => {
+                runSimulation();
+            });
+        });
+    </script>
+</body>
+</html>
